@@ -289,7 +289,8 @@ export default async function () {
   const booking = { html: await render(bookingFile.body) };
 
   const url = str(process.env.SITE_URL).replace(/\/+$/, "");
-  const ogSource = home[0]?.photo || series.find((x) => x.cover)?.cover;
+  // прев'ю посилання: фото Софії зі сторінки «Про мене», інакше перше вибране фото
+  const ogSource = about.photo || home[0]?.photo || series.find((x) => x.cover)?.cover;
   const ogPath = ogSource ? await processOg(ogSource) : null;
 
   // Широкі кадри для «екрана» вгорі головної: спершу з вибраних фото, потім обкладинки.
