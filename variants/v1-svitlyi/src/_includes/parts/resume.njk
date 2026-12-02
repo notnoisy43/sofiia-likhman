@@ -1,0 +1,44 @@
+{#- Резюме. Дані: src/content/resume.yml (розділ «Резюме» в CMS). -#}
+{%- set r = site.resume -%}
+<div class="resume">
+  {%- if r.education.length %}
+  <section class="resume__col">
+    <h2 class="resume__h">Освіта</h2>
+    <ul class="resume__list">
+      {%- for e in r.education %}
+      <li>
+        {%- if e.years %}<span class="resume__when">{{ e.years }}</span>{% endif %}
+        <strong>{{ e.place }}</strong>
+        {%- if e.text %}<span>{{ e.text }}</span>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+  {%- if r.experience.length %}
+  <section class="resume__col">
+    <h2 class="resume__h">Досвід</h2>
+    <ul class="resume__list">
+      {%- for e in r.experience %}
+      <li>
+        {%- if e.year %}<span class="resume__when">{{ e.year }}</span>{% endif %}
+        {%- if e.title %}<strong>{{ e.title }}</strong>{% endif %}
+        {%- if e.items.length %}
+        <ul class="resume__dots">
+          {%- for i in e.items %}<li>{{ i }}</li>{% endfor %}
+        </ul>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+  {%- if r.skills.length %}
+  <section class="resume__col">
+    <h2 class="resume__h">Навички</h2>
+    <ul class="resume__dots">
+      {%- for i in r.skills %}<li>{{ i }}</li>{% endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+</div>

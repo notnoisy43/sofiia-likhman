@@ -1,0 +1,49 @@
+---
+layout: base.njk
+title: Запис на зйомку
+bodyClass: booking
+permalink: /zyomky/
+---
+{%- set s = site.settings -%}
+{%- set r = site.resume -%}
+<div class="wrap booking">
+  <header class="booking__head">
+    <h1 class="page-title">Запис на зйомку</h1>
+    <div class="prose prose--large">{{ site.booking.html | safe }}</div>
+  </header>
+
+  {%- if s.telegram or s.instagram or s.email %}
+  <ul class="channels" aria-label="Написати мені">
+    {%- if s.telegram %}
+    <li><a class="channel" href="https://t.me/{{ s.telegram }}" rel="noopener"><span class="channel__k">Telegram</span><span class="channel__v">@{{ s.telegram }}</span><span class="channel__go" aria-hidden="true">→</span></a></li>
+    {%- endif %}
+    {%- if s.instagram %}
+    <li><a class="channel" href="https://instagram.com/{{ s.instagram }}" rel="noopener"><span class="channel__k">Instagram</span><span class="channel__v">@{{ s.instagram }}</span><span class="channel__go" aria-hidden="true">→</span></a></li>
+    {%- endif %}
+    {%- if s.email %}
+    <li><a class="channel" href="mailto:{{ s.email }}"><span class="channel__k">Пошта</span><span class="channel__v">{{ s.email }}</span><span class="channel__go" aria-hidden="true">→</span></a></li>
+    {%- endif %}
+  </ul>
+  {%- endif %}
+
+  <div class="booking__more">
+    <section class="brief" aria-labelledby="brief-h">
+      <h2 class="brief__h" id="brief-h">Що написати в повідомленні</h2>
+      <ol class="brief__list">
+        <li>Яка зйомка{% if s.shoot_types.length %}: {{ s.shoot_types | join(", ") | lower }} чи щось інше{% endif %}</li>
+        <li>Місто й приблизна дата</li>
+        <li>Ідея кількома словами, можна додати референси</li>
+      </ol>
+    </section>
+
+    {%- if r.roles.length %}
+    <section class="booking__who">
+      <p class="booking__roles">{% if r.rolesTitle %}{{ r.rolesTitle }}: {% endif %}{{ r.roles | join(", ") }}.</p>
+      {%- if r.location %}<p class="booking__place">{{ r.location }}</p>{% endif %}
+      <p class="booking__cv"><a href="/pro-mene/#resume-h">Освіта, досвід і навички</a></p>
+    </section>
+    {%- endif %}
+  </div>
+</div>
+
+{% include "parts/reviews.njk" %}

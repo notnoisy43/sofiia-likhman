@@ -1,0 +1,13 @@
+{#- Розділи портфоліо плитками. Розділ із відео отримує темну плитку. -#}
+<ul class="lineup">
+  {%- for x in site.series %}
+  <li class="lineup__item{% if x.slug == 'video' or x.videos.length %} lineup__item--dark{% endif %}" data-category="{{ x.category }}">
+    <a href="{{ x.url }}">
+      <span class="lineup__name">{{ x.title }}</span>
+      <span class="lineup__count">{% if x.photos.length %}{{ x.photos.length | plural("кадр", "кадри", "кадрів") }}{% endif %}{% if x.videos.length %}{% if x.photos.length %}, {% endif %}{{ x.videos.length }} відео{% endif %}{% if x.metaLine %}, {{ x.metaLine | replace(" · ", ", ") }}{% endif %}</span>
+      <span class="more">Дивитися</span>
+      {%- if x.cover %}<span class="lineup__img">{{ x.cover | picture("(min-width: 760px) 46vw, 92vw", eagerFirst and loop.first) | safe }}</span>{% endif %}
+    </a>
+  </li>
+  {%- endfor %}
+</ul>

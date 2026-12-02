@@ -1,0 +1,5 @@
+{#- Прямі контакти: Telegram, Instagram, пошта. Беруться з «Налаштувань». -#}
+{%- set s = site.settings -%}
+{%- if s.telegram %}<a class="contact" href="https://t.me/{{ s.telegram }}" rel="noopener"><span class="contact__k">Telegram</span> @{{ s.telegram }}</a>{% endif %}
+{%- if s.instagram %}<a class="contact" href="https://instagram.com/{{ s.instagram }}" rel="noopener"><span class="contact__k">Instagram</span> @{{ s.instagram }}</a>{% endif %}
+{%- if s.email %}<a class="contact" href="mailto:{{ s.email }}"><span class="contact__k">Пошта</span> {{ s.email }}</a>{% endif %}

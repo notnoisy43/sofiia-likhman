@@ -1,0 +1,22 @@
+{#- Резюме у вигляді фінальних титрів. Дані: src/content/resume.yml (розділ «Резюме» в CMS). -#}
+{%- set r = site.resume -%}
+<dl class="credits">
+  {%- for e in r.education %}
+  <div class="credits__row">
+    <dt>{% if loop.first %}Освіта{% endif %}</dt>
+    <dd><strong>{{ e.place }}</strong>{% if e.years %} <span class="credits__when">{{ e.years }}</span>{% endif %}{% if e.text %}<br>{{ e.text }}{% endif %}</dd>
+  </div>
+  {%- endfor %}
+  {%- for e in r.experience %}
+  <div class="credits__row">
+    <dt>{% if loop.first %}Досвід{% endif %}</dt>
+    <dd>{% if e.title %}<strong>{{ e.title }}</strong>{% endif %}{% if e.year %} <span class="credits__when">{{ e.year }}</span>{% endif %}{% if e.items.length %}<br>{{ e.items | join(", ") }}{% endif %}</dd>
+  </div>
+  {%- endfor %}
+  {%- if r.skills.length %}
+  <div class="credits__row">
+    <dt>Навички</dt>
+    <dd>{{ r.skills | join(", ") }}</dd>
+  </div>
+  {%- endif %}
+</dl>

@@ -1,0 +1,12 @@
+{#- Розділи портфоліо великими кадрами. -#}
+<ul class="reels__list wrap">
+  {%- for x in site.series %}
+  <li class="reel" data-category="{{ x.category }}">
+    <a href="{{ x.url }}">
+      {%- if x.cover %}<span class="reel__img">{{ x.cover | picture("(min-width: 760px) 46vw, 92vw", eagerFirst and loop.first) | safe }}</span>{% endif %}
+      <span class="reel__name">{{ x.title }}</span>
+      <span class="reel__count">{% if x.photos.length %}{{ x.photos.length | plural("кадр", "кадри", "кадрів") }}{% endif %}{% if x.videos.length %}{% if x.photos.length %}, {% endif %}{{ x.videos.length }} відео{% endif %}{% if x.metaLine %}, {{ x.metaLine | replace(" · ", ", ") }}{% endif %}</span>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>

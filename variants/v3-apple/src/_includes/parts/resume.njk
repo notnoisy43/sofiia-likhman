@@ -1,0 +1,42 @@
+{#- Резюме плитками. Дані: src/content/resume.yml (розділ «Резюме» в CMS). -#}
+{%- set r = site.resume -%}
+<div class="bento">
+  {%- if r.roles.length %}
+  <article class="tile tile--roles">
+    <h3 class="tile__h">Ким я працюю</h3>
+    <ul class="tile__roles">{% for x in r.roles %}<li>{{ x }}</li>{% endfor %}</ul>
+  </article>
+  {%- endif %}
+  {%- if r.education.length %}
+  <article class="tile tile--edu">
+    <h3 class="tile__h">Освіта</h3>
+    {%- for e in r.education %}
+    <div class="tile__item">
+      {%- if e.years %}<p class="tile__when">{{ e.years }}</p>{% endif %}
+      <p class="tile__title">{{ e.place }}</p>
+      {%- if e.text %}<p class="tile__text">{{ e.text }}</p>{% endif %}
+    </div>
+    {%- endfor %}
+  </article>
+  {%- endif %}
+  {%- if r.experience.length %}
+  <article class="tile tile--exp">
+    <h3 class="tile__h">Досвід</h3>
+    <div class="tile__cols">
+      {%- for e in r.experience %}
+      <div class="tile__item">
+        {%- if e.year %}<p class="tile__when">{{ e.year }}</p>{% endif %}
+        {%- if e.title %}<p class="tile__title">{{ e.title }}</p>{% endif %}
+        {%- if e.items.length %}<ul class="tile__list">{% for i in e.items %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+      {%- endfor %}
+    </div>
+  </article>
+  {%- endif %}
+  {%- if r.skills.length %}
+  <article class="tile tile--skills">
+    <h3 class="tile__h">Навички</h3>
+    <ul class="tile__list">{% for i in r.skills %}<li>{{ i }}</li>{% endfor %}</ul>
+  </article>
+  {%- endif %}
+</div>

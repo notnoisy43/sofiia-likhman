@@ -1,0 +1,53 @@
+---
+layout: base.njk
+bodyClass: home
+---
+{%- set s = site.settings -%}
+{%- set r = site.resume -%}
+{%- set frame = site.heroFrames[0] -%}
+
+<section class="hero" aria-labelledby="hero-name">
+  <div class="hero__text">
+    <h1 class="hero__name" id="hero-name">{{ s.name }}.</h1>
+    <p class="hero__lead">Фото й відео для творчих задумів.</p>
+    {%- if r.location %}<p class="hero__place">{{ r.location }}.</p>{% endif %}
+    <p class="hero__actions">
+      <a class="button" href="/zyomky/">Записатися на зйомку</a>
+      {%- if s.telegram %}<a class="more" href="https://t.me/{{ s.telegram }}" rel="noopener">Написати в Telegram</a>{% endif %}
+    </p>
+  </div>
+  {%- if frame %}
+  <div class="hero__media">{{ frame.photo | picture("(min-width: 1100px) 1040px, 92vw", true) | safe }}</div>
+  {%- endif %}
+</section>
+
+<section class="band band--grey" aria-labelledby="cv-h">
+  <div class="band__in">
+    <h2 class="headline" id="cv-h">Резюме.</h2>
+    <p class="subhead">{{ r.rolesTitle or "Освіта, досвід і навички" }}.</p>
+    {% include "parts/resume.njk" %}
+  </div>
+</section>
+
+{%- if site.series.length %}
+<section class="band" aria-labelledby="reels-h">
+  <div class="band__in">
+    <h2 class="headline" id="reels-h">Портфоліо.</h2>
+    <p class="subhead">Плівка, діджитал, зернисте ЧБ і відео.</p>
+    {% include "parts/reels.njk" %}
+  </div>
+</section>
+{%- endif %}
+
+{% if site.home.length %}
+<section class="band band--tight" aria-labelledby="sel-h">
+  <div class="band__in">
+    <h2 class="headline" id="sel-h">Вибране.</h2>
+  </div>
+  {{ site.home | gallery("home") | safe }}
+</section>
+{% endif %}
+
+{% include "parts/reviews.njk" %}
+
+{% include "parts/cta.njk" %}

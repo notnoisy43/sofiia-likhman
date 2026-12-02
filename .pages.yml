@@ -1,0 +1,290 @@
+# Налаштування Pages CMS (https://app.pagescms.org).
+# Тут описано, що Софія бачить у редакторі: які розділи й які поля.
+
+media:
+  input: src/content/photos
+  output: /photos
+  extensions: [jpg, jpeg, png, webp, mp4, webm]
+  rename: safe
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: series
+    label: Портфоліо (розділи)
+    type: collection
+    path: src/content/series
+    view:
+      fields: [title, year, order, draft]
+      default: { sort: order, order: asc }
+    fields:
+      - name: title
+        label: Назва розділу
+        type: string
+        required: true
+        description: Наприклад, «Плівка», «Діджитал», «Зернисте ЧБ», «Відео».
+      - name: year
+        label: Рік
+        type: string
+        description: Наприклад, 2025 або 2023–2024
+      - name: place
+        label: Місце
+        type: string
+        description: Місто чи локація. Можна лишити порожнім.
+      - name: category
+        label: Категорія
+        type: string
+        description: Необов'язково. Наприклад, «Портрети» чи «Весілля». Якщо категорій хоча б дві, у портфоліо з'явиться фільтр. Пишіть однаково в усіх серіях.
+      - name: order
+        label: Порядок
+        type: number
+        description: 1 — перша серія в списку, 2 — друга і так далі.
+      - name: draft
+        label: Сховати з сайту
+        type: boolean
+        default: false
+        description: Увімкніть, щоб серія тимчасово не показувалася (наприклад, поки ви її доробляєте).
+      - name: photos
+        label: Фотографії
+        type: image
+        options:
+          multiple: true
+        description: Можна вибрати або завантажити кілька фото одразу. Порядок тут — це порядок на сайті. Нове фото найпростіше додати в кінець, а потім перетягнути вище.
+      - name: videos
+        label: Відео
+        type: object
+        description: Необов'язково. Ролики показуються над фото, з кнопкою «play». Файл MP4 до ~50 МБ (див. інструкцію).
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.caption}"
+        fields:
+          - name: file
+            label: Файл відео (MP4)
+            type: file
+            options:
+              extensions: [mp4, webm]
+          - name: poster
+            label: Кадр-обкладинка
+            type: image
+            description: Необов'язково. Фото, яке видно, поки відео не запущене.
+          - name: caption
+            label: Підпис
+            type: string
+      - name: cover
+        label: Обкладинка в списку серій
+        type: image
+        description: Необов'язково. Якщо не вибрати, візьметься перше фото серії.
+      - name: body
+        label: Текст про серію
+        type: rich-text
+        description: Необов'язково. Одне-два речення.
+      - name: captions
+        label: Підписи до окремих фото
+        type: object
+        description: Необов'язково. Виберіть фото з цієї серії й напишіть підпис, він з'явиться під фото.
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.caption}"
+        fields:
+          - name: image
+            label: Фото
+            type: image
+          - name: caption
+            label: Підпис
+            type: string
+      - name: slug
+        label: Адреса сторінки
+        type: string
+        description: Необов'язково. Латиницею, через дефіс, наприклад plivka. Якщо порожньо, адреса складеться з назви.
+        pattern:
+          regex: "^[a-z0-9-]*$"
+          message: Тільки малі латинські літери, цифри й дефіс
+
+  - name: home
+    label: Головна сторінка
+    type: file
+    path: src/content/home.yml
+    fields:
+      - name: photos
+        label: Фото на головній
+        type: image
+        options:
+          multiple: true
+        description: Виберіть фото з розділів портфоліо в тому порядку, як вони мають іти. Клік по фото веде до його розділу. Якщо нічого не вибрати, на головній будуть обкладинки розділів.
+
+  - name: resume
+    label: Резюме
+    type: file
+    path: src/content/resume.yml
+    fields:
+      - name: tagline
+        label: Підзаголовок під ім'ям
+        type: string
+        description: Наприклад, «резюме та портфоліо».
+      - name: roles_title
+        label: Напрям
+        type: string
+        description: Наприклад, «Кіно та відеопродакшен».
+      - name: roles
+        label: Ким я працюю
+        type: string
+        list: true
+        description: Кожна роль окремим пунктом. На сайті вони йдуть через крапку.
+      - name: location
+        label: Де знімаю
+        type: string
+        description: Наприклад, «Львів, Київ, виїзди».
+      - name: education
+        label: Освіта
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.place}"
+        fields:
+          - name: years
+            label: Роки
+            type: string
+          - name: place
+            label: Заклад
+            type: string
+          - name: text
+            label: Спеціальність
+            type: string
+      - name: experience
+        label: Досвід
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title}"
+        fields:
+          - name: year
+            label: Рік
+            type: string
+          - name: title
+            label: Де / що
+            type: string
+            description: Наприклад, «Продакшен MEDIATEATR» або «Власні проєкти».
+          - name: items
+            label: Що робила
+            type: string
+            list: true
+      - name: skills
+        label: Навички
+        type: string
+        list: true
+
+  - name: about
+    label: Про мене
+    type: file
+    path: src/content/about.md
+    fields:
+      - name: photo
+        label: Ваше фото
+        type: image
+        description: Необов'язково.
+      - name: body
+        label: Текст
+        type: rich-text
+      - name: backstage_title
+        label: Заголовок блоку з бекстейджем
+        type: string
+        description: Наприклад, «Я за роботою».
+      - name: backstage_video
+        label: Відео з бекстейджу
+        type: object
+        description: Необов'язково. MP4, бажано до ~50 МБ.
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.caption}"
+        fields:
+          - name: file
+            label: Файл відео (MP4)
+            type: file
+            options:
+              extensions: [mp4, webm]
+          - name: poster
+            label: Кадр-обкладинка
+            type: image
+          - name: caption
+            label: Підпис
+            type: string
+      - name: backstage_photos
+        label: Фото з бекстейджу
+        type: image
+        options:
+          multiple: true
+
+  - name: reviews
+    label: Відгуки
+    type: file
+    path: src/content/reviews.yml
+    fields:
+      - name: reviews
+        label: Відгуки
+        type: object
+        description: Попросіть дозволу в людини й скопіюйте її слова (з Instagram, Telegram). Поки відгуків немає, блок на сайті не показується.
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.name}"
+        fields:
+          - name: text
+            label: Текст відгуку
+            type: text
+          - name: name
+            label: Ім'я
+            type: string
+          - name: what
+            label: Яка зйомка
+            type: string
+            description: Наприклад, «фотосесія на плівку» чи «бекстейдж кліпу».
+
+  - name: booking
+    label: Сторінка «Запис на зйомку»
+    type: file
+    path: src/content/booking.md
+    fields:
+      - name: body
+        label: Текст на сторінці запису
+        type: rich-text
+
+  - name: settings
+    label: Налаштування
+    type: file
+    path: src/content/settings.yml
+    fields:
+      - name: name
+        label: Ім'я на сайті
+        type: string
+        required: true
+      - name: city
+        label: Місто
+        type: string
+      - name: description
+        label: Опис сайту для Google
+        type: text
+        description: Одне речення, яке Google показує під назвою сайту.
+      - name: instagram
+        label: Instagram
+        type: string
+        description: Лише нікнейм, без @ і без посилання.
+      - name: telegram
+        label: Telegram
+        type: string
+        description: Лише нікнейм, без @ і без посилання. Посилання «написати в Telegram» з'явиться на всіх сторінках.
+      - name: email
+        label: Пошта для відвідувачів
+        type: string
+        description: Необов'язково. Якщо заповнити, її буде видно відвідувачам.
+      - name: shoot_types
+        label: Типи зйомок
+        type: string
+        list: true
+        description: Показуються на сторінці запису в підказці «Що написати в повідомленні».

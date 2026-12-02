@@ -1,0 +1,105 @@
+---
+layout: base.njk
+title: Запис на зйомку
+bodyClass: booking
+permalink: /zyomky/
+scripts: [form]
+---
+{%- set s = site.settings -%}
+<div class="wrap booking">
+  <div class="booking__intro">
+    <h1 class="page-title">Запис на зйомку</h1>
+    <div class="prose">{{ site.booking.html | safe }}</div>
+
+    {%- set r = site.resume %}
+    {%- if r.roles.length %}
+    <p class="booking__roles">
+      {%- if r.rolesTitle %}<span class="hero__label">{{ r.rolesTitle }}</span>{% endif %}
+      {{ r.roles | join(" · ") }}
+    </p>
+    <p class="booking__cv"><a href="/pro-mene/#resume-h">Освіта, досвід і навички →</a></p>
+    {%- endif %}
+
+    {%- if s.telegram or s.instagram or s.email %}
+    <div class="booking__direct">
+      <p>Якщо зручніше, напишіть мені напряму:</p>
+      <p class="booking__contacts">{% include "parts/contacts.njk" %}</p>
+    </div>
+    {%- endif %}
+  </div>
+
+  <div class="booking__form">
+    {%- if not s.web3forms_key %}
+    <p class="notice">Форма ще не підключена: додайте ключ Web3Forms у розділі «Налаштування» в CMS. Поки що заявки не надсилаються.</p>
+    {%- endif %}
+
+    <form class="form" action="https://api.web3forms.com/submit" method="POST" data-captcha="{{ 'on' if s.captcha else 'off' }}">
+      <input type="hidden" name="access_key" value="{{ s.web3forms_key }}">
+      <input type="hidden" name="subject" value="Нова заявка з сайту">
+      <input type="hidden" name="from_name" value="{{ s.name }} · сайт">
+      {%- if site.url %}
+      <input type="hidden" name="redirect" value="{{ site.url }}/zyomky/dyakuyu/">
+      {%- endif %}
+      <!-- пастка для ботів: людина цього поля не бачить -->
+      <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="field">
+        <label for="f-name">Ім'я</label>
+        <input id="f-name" name="Ім'я" type="text" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+        <label for="f-contact">Як з вами зв'язатися</label>
+        <input id="f-contact" name="Контакт" type="text" autocomplete="off" required aria-describedby="f-contact-hint">
+        <p class="hint" id="f-contact-hint">Телефон, нік у Telegram або email</p>
+      </div>
+
+      <div class="field">
+        <label for="f-type">Тип зйомки</label>
+        {%- if s.shoot_types.length %}
+        <select id="f-type" name="Тип зйомки">
+          <option value="">Оберіть</option>
+          {%- for t in s.shoot_types %}
+          <option>{{ t }}</option>
+          {%- endfor %}
+          <option>Інше / ще не знаю</option>
+        </select>
+        {%- else %}
+        <input id="f-type" name="Тип зйомки" type="text">
+        {%- endif %}
+      </div>
+
+      <div class="field">
+        <label for="f-date">Бажана дата</label>
+        <input id="f-date" name="Бажана дата" type="text" aria-describedby="f-date-hint">
+        <p class="hint" id="f-date-hint">Можна приблизно, наприклад «кінець травня, вихідні»</p>
+      </div>
+
+      <div class="field">
+        <label for="f-msg">Ідея зйомки</label>
+        <textarea id="f-msg" name="Повідомлення" rows="5" aria-describedby="f-msg-hint"></textarea>
+        <p class="hint" id="f-msg-hint">Кілька слів про задум, місто й для чого фото чи відео. Можна додати посилання на референси.</p>
+      </div>
+
+      {%- if s.captcha %}
+      <div class="h-captcha" data-captcha="true" data-lang="uk"></div>
+      {%- endif %}
+
+      <div class="form__bottom">
+        <button type="submit" class="button"{% if not s.web3forms_key %} disabled{% endif %}>Надіслати заявку</button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <div class="form-done" hidden tabindex="-1">
+      <p class="form-done__title">Дякую, заявку надіслано.</p>
+      <p>Я відповім, щойно її побачу.{% if s.telegram %} Якщо питання термінове, напишіть у <a href="https://t.me/{{ s.telegram }}" rel="noopener">Telegram</a>.{% elif s.instagram %} Якщо питання термінове, напишіть в <a href="https://instagram.com/{{ s.instagram }}" rel="noopener">Instagram</a>.{% endif %}</p>
+    </div>
+  </div>
+</div>
+
+{%- if s.captcha %}
+<script src="https://web3forms.com/client/script.js" async defer></script>
+{%- endif %}
+
+{% include "parts/reviews.njk" %}

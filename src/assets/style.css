@@ -1,0 +1,559 @@
+/* Софія Ліхман — «Кінозал».
+   Чорний екран, кадри в широкоекранній рамці, резюме як фінальні титри.
+   Кольори й шрифти зібрані нагорі: щоб змінити акцент чи фон, достатньо
+   поміняти одне значення. */
+
+:root {
+  --bg: #000000;         /* екран */
+  --fg: #ecebe6;         /* текст */
+  --dim: #9c9890;        /* підписи, другорядне */
+  --line: #2b2a28;       /* тонкі лінії */
+  --tint: #151515;       /* підкладка під фото, поки воно вантажиться */
+  --accent: #b9a2ff;     /* фіолетовий із її відеокадрів: наведення і фокус */
+
+  --display: "Unbounded", "Arial Black", sans-serif;
+  --text: "Golos Text", "Helvetica Neue", Arial, sans-serif;
+
+  --pad: clamp(1.1rem, 4vw, 3.5rem);
+  --gap: clamp(0.7rem, 2vw, 1.75rem);
+  --row: clamp(3rem, 8vw, 8rem);
+  --drop: clamp(2rem, 9vw, 9rem);
+  --max: 1680px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--bg);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 1.0625rem/1.6 var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+main { flex: 1; padding-top: clamp(2.5rem, 7vw, 6rem); }
+
+img { display: block; max-width: 100%; height: auto; }
+picture { display: block; background: var(--tint); }
+
+a { color: inherit; text-decoration: none; transition: color 0.15s ease; }
+a:hover { color: var(--accent); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+h1, h2, h3, p, dl, dd { margin: 0; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip { position: absolute; left: -9999px; top: 0.5rem; z-index: 10; background: var(--bg); padding: 0.3rem 0.6rem; }
+.skip:focus { left: var(--pad); }
+
+.wrap { width: 100%; max-width: var(--max); margin-left: auto; margin-right: auto; padding-left: var(--pad); padding-right: var(--pad); }
+.narrow { max-width: calc(38rem + 2 * var(--pad)); margin-left: 0; }
+
+/* ---------- кнопки ---------- */
+
+.button {
+  display: inline-block;
+  appearance: none;
+  border: 1px solid var(--fg);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg);
+  font: 500 0.95rem/1.2 var(--text);
+  padding: 0.85rem 1.5rem;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.button:hover { color: var(--accent); border-color: var(--accent); }
+.button--solid { background: var(--fg); color: var(--bg); }
+.button--solid:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ---------- шапка ---------- */
+
+.site-head {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1.4rem var(--pad) 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 2rem;
+}
+
+.site-name { font: 300 1.05rem/1.2 var(--display); letter-spacing: 0.01em; }
+
+.site-nav { display: flex; align-items: center; gap: 1.6rem; font-size: 0.95rem; }
+.site-nav a[aria-current]:not(.site-nav__book) { color: var(--dim); }
+
+.site-nav__book {
+  border: 1px solid var(--fg);
+  border-radius: 999px;
+  padding: 0.35rem 0.95rem;
+}
+.site-nav__book:hover { border-color: var(--accent); }
+.site-nav .site-nav__book[aria-current] { background: var(--fg); color: var(--bg); }
+
+@media (max-width: 520px) {
+  .site-head { padding-top: 1rem; }
+  .site-nav { gap: 1.1rem; font-size: 0.9rem; }
+}
+
+/* ---------- заголовки сторінок ---------- */
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.page-title {
+  font: 200 clamp(2.2rem, 6vw, 5rem)/1 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.section-title {
+  font: 300 clamp(1.5rem, 3vw, 2.3rem)/1.1 var(--display);
+  letter-spacing: -0.01em;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.prose { max-width: 34em; }
+.prose p + p, .prose p + ul, .prose ul + p { margin-top: 0.9em; }
+.prose a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.prose picture { margin: 1.5em 0; }
+.prose--large { font-size: clamp(1.15rem, 1.6vw, 1.3rem); line-height: 1.6; }
+
+.links-row { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; margin-top: 2.5rem; }
+.empty { color: var(--dim); }
+
+/* ---------- головна: екран і титул ---------- */
+
+.page-home main { padding-top: clamp(1.25rem, 3vw, 2.5rem); }
+
+.hero { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+
+.screen {
+  position: relative;
+  aspect-ratio: 2.39 / 1;
+  overflow: hidden;
+  background: var(--tint);
+}
+.screen__frame { position: absolute; inset: 0; opacity: 0; transition: opacity 1.8s ease; }
+.screen__frame.is-on { opacity: 1; }
+.screen__frame picture { height: 100%; background: none; }
+.screen__frame img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 700px) {
+  .screen { aspect-ratio: 16 / 10; }
+}
+
+.hero__title { padding-top: clamp(1.5rem, 3.5vw, 3rem); }
+
+.hero__name {
+  font: 200 clamp(2.4rem, 11.4vw, 13rem)/0.95 var(--display);
+  letter-spacing: -0.035em;
+  margin-left: -0.04em;
+}
+
+.hero__sub { margin-top: clamp(1.25rem, 2.5vw, 2rem); max-width: 40rem; }
+.hero__roles { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.5; }
+.hero__place { margin-top: 0.4rem; color: var(--dim); }
+.hero__actions { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+@media (min-width: 1000px) {
+  .hero__title {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: end;
+  }
+  .hero__name { grid-column: 1 / -1; }
+  .hero__sub { grid-column: 1 / span 6; }
+  .hero__actions { grid-column: 8 / span 5; justify-content: flex-end; margin-top: 0; }
+}
+
+/* ---------- резюме як титри ---------- */
+
+.credits-block {
+  margin-top: var(--row);
+  padding: clamp(3rem, 7vw, 6rem) var(--pad);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.credits-block__h {
+  text-align: center;
+  font: 300 clamp(1.2rem, 2vw, 1.5rem)/1.2 var(--display);
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.credits { max-width: 60rem; margin: 0 auto; }
+
+.credits__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  column-gap: clamp(1.25rem, 3vw, 2.75rem);
+}
+.credits__row + .credits__row { margin-top: 1.4rem; }
+
+.credits dt { text-align: right; color: var(--dim); font-size: 0.95rem; padding-top: 0.1rem; }
+.credits dd { font-size: 1rem; line-height: 1.6; max-width: 38em; }
+.credits strong { font-weight: 500; }
+.credits__when { color: var(--dim); font-variant-numeric: tabular-nums; margin-left: 0.35rem; white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .credits__row { grid-template-columns: 1fr; }
+  .credits dt { text-align: left; margin-bottom: 0.2rem; }
+  .credits dt:empty { display: none; }
+}
+
+.about-resume .credits { margin-left: 0; }
+.about-resume .credits__row { grid-template-columns: minmax(0, 0.45fr) minmax(0, 1.6fr); }
+@media (max-width: 640px) { .about-resume .credits__row { grid-template-columns: 1fr; } }
+
+/* ---------- розділи портфоліо ---------- */
+
+.reels { margin-top: var(--row); }
+
+.reels__list {
+  list-style: none;
+  margin-top: 0;
+  margin-bottom: 0;
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem) var(--gap);
+}
+@media (min-width: 760px) { .reels__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.reel a { display: block; }
+.reel__img { display: block; aspect-ratio: 3 / 2; overflow: hidden; }
+.reel__img picture { height: 100%; }
+.reel__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.reel a:hover .reel__img img { transform: scale(1.025); }
+.reel__name { display: block; margin-top: 1rem; font: 300 clamp(1.4rem, 2.4vw, 2rem)/1.15 var(--display); }
+.reel__count { display: block; margin-top: 0.3rem; font-size: 0.9rem; color: var(--dim); }
+
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.filter {
+  appearance: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--dim);
+  cursor: pointer;
+}
+.filter:hover { color: var(--accent); border-color: var(--accent); }
+.filter[aria-pressed="true"] { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+
+/* ---------- сітка фото ---------- */
+
+.selected { margin-top: var(--row); }
+
+.gallery {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: var(--row);
+  align-items: start;
+}
+
+.g-item { margin: 0; grid-column: var(--m); }
+
+@media (min-width: 760px) {
+  .gallery { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .g-item { grid-column: var(--d); margin-top: var(--o, 0); }
+}
+
+.g-link { display: block; }
+.gallery--series .g-link { cursor: zoom-in; }
+
+.g-item figcaption { margin-top: 0.6rem; font-size: 0.85rem; line-height: 1.4; color: var(--dim); }
+.g-item figcaption:empty { display: none; }
+
+/* ---------- сторінка розділу ---------- */
+
+.series-head { margin-bottom: clamp(2.5rem, 6vw, 5rem); }
+.series-back { font-size: 0.9rem; color: var(--dim); }
+.series-back a:hover { color: var(--accent); }
+.series-title { margin-top: 0.75rem; font: 200 clamp(2.6rem, 8vw, 7.5rem)/0.98 var(--display); letter-spacing: -0.03em; }
+.series-meta { margin-top: 1rem; color: var(--dim); }
+.series-text { margin-top: 1.5rem; }
+
+.series-nav {
+  margin-top: var(--row);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.series-nav__next { text-align: right; }
+.series-nav a { font: 300 clamp(1.15rem, 2vw, 1.6rem)/1.2 var(--display); }
+.series-nav__k { display: block; margin-bottom: 0.35rem; font: 400 0.85rem/1.3 var(--text); color: var(--dim); }
+
+/* ---------- відео ---------- */
+
+.videos { display: grid; gap: var(--row); margin-bottom: var(--row); }
+.video { margin: 0; }
+.video video { display: block; width: 100%; max-height: 85vh; background: #000; }
+.video figcaption { margin-top: 0.6rem; font-size: 0.85rem; color: var(--dim); }
+
+/* ---------- про мене ---------- */
+
+.about { display: grid; gap: 2.5rem; }
+.about .prose { margin-top: 1.75rem; }
+.about__links { margin-top: 2.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+
+@media (min-width: 760px) {
+  .about { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+  .about__photo { grid-column: 1 / span 5; }
+  .about__text { grid-column: 7 / span 6; padding-top: 0.25rem; }
+  .about--text-only .about__text { grid-column: 1 / span 8; }
+}
+
+.about-resume { margin-top: var(--row); }
+.backstage { margin-top: var(--row); }
+
+/* ---------- прямі контакти ---------- */
+
+.contact { white-space: nowrap; }
+.contact__k { color: var(--dim); margin-right: 0.35rem; }
+a.contact:hover .contact__k { color: inherit; }
+
+/* ---------- запис на зйомку ---------- */
+
+.booking__head { max-width: 46rem; }
+.booking__head .prose { margin-top: 1.75rem; }
+
+/* канали зв'язку: великі рядки, як титри */
+.channels { list-style: none; margin: clamp(2.5rem, 6vw, 5rem) 0 0; padding: 0; border-top: 1px solid var(--line); }
+.channel {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "k go" "v go";
+  align-items: center;
+  column-gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+.channel__k { grid-area: k; font-size: 0.9rem; color: var(--dim); transition: color 0.2s; }
+.channel__v {
+  grid-area: v;
+  margin-top: 0.35rem;
+  font: 200 clamp(1.7rem, 6.6vw, 6.5rem)/1 var(--display);
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.channel__go { grid-area: go; font: 200 clamp(1.7rem, 5vw, 4.5rem)/1 var(--display); transition: transform 0.3s ease; }
+.channel:hover .channel__k { color: var(--accent); }
+.channel:hover .channel__go { transform: translateX(0.25em); }
+
+@media (min-width: 900px) {
+  .channel { grid-template-columns: 9rem 1fr auto; grid-template-areas: "k v go"; align-items: baseline; }
+  .channel__v { margin-top: 0; }
+}
+
+.booking__more { display: grid; gap: 2.5rem; margin-top: clamp(2.5rem, 6vw, 5rem); }
+
+.brief__h { font: 300 clamp(1.2rem, 2vw, 1.5rem)/1.2 var(--display); }
+.brief__list { list-style: none; margin: 1.25rem 0 0; padding: 0; counter-reset: brief; display: grid; gap: 0.8rem; max-width: 34em; }
+.brief__list li { counter-increment: brief; display: grid; grid-template-columns: 2.5rem 1fr; }
+.brief__list li::before { content: counter(brief, decimal-leading-zero); color: var(--dim); font-variant-numeric: tabular-nums; }
+
+.booking__roles { max-width: 30em; color: var(--dim); }
+.booking__place { margin-top: 0.4rem; color: var(--dim); }
+.booking__cv { margin-top: 0.9rem; }
+.booking__cv a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+
+@media (min-width: 900px) {
+  .booking__more { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+  .brief { grid-column: 1 / span 6; }
+  .booking__who { grid-column: 8 / span 5; padding-top: 0.3rem; }
+}
+
+/* ---------- відгуки ---------- */
+
+.reviews { margin-top: var(--row); }
+.reviews__list { display: grid; gap: 2.5rem var(--gap); }
+@media (min-width: 760px) { .reviews__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.review { margin: 0; }
+.review blockquote { margin: 0; font-size: 1.15rem; line-height: 1.55; }
+.review figcaption { margin-top: 0.75rem; font-size: 0.88rem; color: var(--dim); }
+
+/* ---------- заклик записатися (фінальний титр) ---------- */
+
+.cta {
+  margin-top: var(--row);
+  padding: clamp(4rem, 10vw, 9rem) var(--pad) 0;
+  text-align: center;
+}
+.cta__title { font: 200 clamp(2rem, 5.5vw, 4.75rem)/1.05 var(--display); letter-spacing: -0.025em; max-width: 14em; margin: 0 auto; }
+.cta__text { margin: 1.25rem auto 0; max-width: 32em; color: var(--dim); }
+.cta__actions { margin-top: 2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+
+/* ---------- підвал ---------- */
+
+.site-foot { width: 100%; margin-top: clamp(4rem, 10vw, 8rem); }
+
+.site-foot__in {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1.25rem var(--pad) 2rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.75rem;
+  font-size: 0.85rem;
+  color: var(--dim);
+}
+
+/* ---------- кнопка запису внизу екрана (лише на телефоні) ---------- */
+
+.float-book { display: none; }
+
+@media (max-width: 759px) {
+  .float-book {
+    display: block;
+    position: fixed;
+    right: 0.9rem;
+    bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));
+    z-index: 5;
+    padding: 0.75rem 1.2rem;
+    border-radius: 999px;
+    background: var(--fg);
+    color: var(--bg);
+    font-weight: 500;
+    font-size: 0.95rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+  .float-book:hover { color: var(--bg); background: var(--accent); }
+  .site-foot__in { padding-bottom: 5.5rem; }
+}
+
+/* ---------- перегляд фото на весь екран ---------- */
+
+html.lb-open { overflow: hidden; }
+
+.lb {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--fg);
+  overflow: hidden;
+}
+.lb::backdrop { background: var(--bg); }
+
+.lb__bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 1.1rem var(--pad);
+  font-size: 0.85rem;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.lb button {
+  appearance: none;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  padding: 0.25rem 0;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.lb button:hover { color: var(--accent); }
+.lb__close { color: var(--fg) !important; }
+.lb__close:hover { color: var(--accent) !important; }
+
+.lb__stage {
+  position: absolute;
+  inset: 3.5rem var(--pad) 3.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: pan-y pinch-zoom;
+}
+
+.lb__img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: opacity 0.2s ease;
+}
+.lb__img.is-loading { opacity: 0.25; }
+
+.lb__nav {
+  position: absolute;
+  top: 3.5rem;
+  bottom: 3.75rem;
+  width: 30%;
+  z-index: 1;
+  display: flex !important;
+  align-items: center;
+  font-size: 1.25rem !important;
+  color: var(--dim) !important;
+}
+.lb__nav:hover { color: var(--accent) !important; }
+.lb__prev { left: 0; justify-content: flex-start; padding-left: var(--pad) !important; cursor: w-resize !important; }
+.lb__next { right: 0; justify-content: flex-end; padding-right: var(--pad) !important; cursor: e-resize !important; }
+
+.lb__cap {
+  position: absolute;
+  left: var(--pad); right: var(--pad); bottom: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--dim);
+  text-align: center;
+}
+
+@media (hover: none) {
+  .lb__nav span { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

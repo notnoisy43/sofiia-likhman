@@ -1,0 +1,13 @@
+{#- Відеоролики (vids — список із site.js). Звук вимкнений не примусово: людина сама натискає «play». -#}
+{%- if vids and vids.length %}
+<div class="wrap videos">
+  {%- for v in vids %}
+  <figure class="video">
+    <video controls playsinline preload="metadata"{% if v.poster %} poster="{{ v.poster }}"{% endif %}>
+      <source src="{{ v.url }}" type="{{ v.type }}">
+    </video>
+    {%- if v.caption %}<figcaption>{{ v.caption }}</figcaption>{% endif %}
+  </figure>
+  {%- endfor %}
+</div>
+{%- endif %}

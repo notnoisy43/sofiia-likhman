@@ -1,0 +1,14 @@
+---
+layout: base.njk
+title: Заявку надіслано
+bodyClass: thanks
+permalink: /zyomky/dyakuyu/
+noindex: true
+---
+<div class="wrap narrow">
+  <h1 class="page-title">Дякую, заявку надіслано.</h1>
+  <div class="prose prose--large">
+    <p>Я відповім, щойно її побачу.{% if site.settings.telegram %} Якщо питання термінове, напишіть у <a href="https://t.me/{{ site.settings.telegram }}" rel="noopener">Telegram</a>.{% endif %}</p>
+  </div>
+  <p class="links-row"><a href="/portfolio/">Подивитися портфоліо</a> <a href="/">На головну</a></p>
+</div>

@@ -1,0 +1,37 @@
+---
+layout: base.njk
+bodyClass: series
+pagination:
+  data: site.series
+  size: 1
+  alias: s
+permalink: "/portfolio/{{ s.slug }}/"
+scripts: [lightbox]
+eleventyComputed:
+  title: "{{ s.title }}"
+  description: "{{ s.title }}{% if s.metaLine %}, {{ s.metaLine }}{% endif %}. Портфоліо {{ site.settings.name }}: фото й відео, {{ site.settings.city }}."
+---
+<header class="band band--first series-head">
+  <div class="band__in">
+    <p class="series-back"><a class="back" href="/portfolio/">Портфоліо</a></p>
+    <h1 class="headline headline--page">{{ s.title }}.</h1>
+    <p class="subhead">
+      {%- if s.photos.length %}{{ s.photos.length | plural("кадр", "кадри", "кадрів") }}{% endif %}
+      {%- if s.videos.length %}{% if s.photos.length %}, {% endif %}{{ s.videos.length }} відео{% endif %}
+      {%- if s.metaLine %}, {{ s.metaLine | replace(" · ", ", ") }}{% endif %}
+    </p>
+    {%- if s.html %}<div class="series-text prose">{{ s.html | safe }}</div>{% endif %}
+  </div>
+</header>
+
+{%- set vids = s.videos %}
+{% include "parts/videos.njk" %}
+
+{{ s.photos | gallery("series") | safe }}
+
+<nav class="band__in series-nav" aria-label="Інші розділи">
+  <span>{% if s.prev %}<a class="back" href="{{ s.prev.url }}">{{ s.prev.title }}</a>{% endif %}</span>
+  <span class="series-nav__next">{% if s.next %}<a class="more" href="{{ s.next.url }}">{{ s.next.title }}</a>{% endif %}</span>
+</nav>
+
+{% include "parts/cta.njk" %}

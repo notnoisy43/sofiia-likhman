@@ -1,0 +1,35 @@
+---
+layout: base.njk
+title: Про мене
+bodyClass: about
+permalink: /pro-mene/
+scripts: [lightbox]
+---
+{%- set a = site.about -%}
+<div class="wrap about{% if not a.photo %} about--text-only{% endif %}">
+  {%- if a.photo %}
+  <div class="about__photo">{{ a.photo | picture("(min-width: 760px) 34vw, 80vw", true) | safe }}</div>
+  {%- endif %}
+  <div class="about__text">
+    <h1 class="page-title">Про мене</h1>
+    <div class="prose prose--large">{{ a.html | safe }}</div>
+    <p class="about__links">
+      <a class="button" href="/zyomky/">Записатися на зйомку</a>
+      {% include "parts/contacts.njk" %}
+    </p>
+  </div>
+</div>
+
+<section class="wrap about-resume" aria-labelledby="resume-h">
+  <h2 class="section-title" id="resume-h">Резюме</h2>
+  {% include "parts/resume.njk" %}
+</section>
+
+{%- if a.backstageVideos.length or a.backstagePhotos.length %}
+<section class="backstage" aria-labelledby="bs-h">
+  <h2 class="wrap section-title" id="bs-h">{{ a.backstageTitle }}</h2>
+  {%- set vids = a.backstageVideos %}
+  {% include "parts/videos.njk" %}
+  {{ a.backstagePhotos | gallery("series") | safe }}
+</section>
+{%- endif %}

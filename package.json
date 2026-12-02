@@ -1,0 +1,21 @@
+{
+  "name": "sofiia-likhman-portfolio",
+  "private": true,
+  "type": "module",
+  "description": "Сайт-портфоліо Софії Ліхман",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "design": "node scripts/use-design.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^3.1.2",
+    "@11ty/eleventy-img": "^7.1.1",
+    "gray-matter": "^4.0.3",
+    "js-yaml": "^4.1.0",
+    "markdown-it": "^14.1.0"
+  }
+}

@@ -1,0 +1,23 @@
+---
+layout: base.njk
+title: Портфоліо
+bodyClass: portfolio
+permalink: /portfolio/
+scripts: [filter]
+---
+<header class="wrap page-head">
+  <h1 class="page-title">Портфоліо</h1>
+  {%- if site.categories.length > 1 %}
+  <div class="filters" role="group" aria-label="Показати розділи">
+    <button type="button" class="filter" data-filter="" aria-pressed="true">Усі</button>
+    {%- for c in site.categories %}
+    <button type="button" class="filter" data-filter="{{ c }}" aria-pressed="false">{{ c }}</button>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</header>
+
+{%- set eagerFirst = true %}
+{% include "parts/reels.njk" %}
+
+{% include "parts/cta.njk" %}

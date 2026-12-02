@@ -1,0 +1,16 @@
+{#- Відгуки (розділ «Відгуки» в CMS). Порожньо — блоку немає. -#}
+{%- if site.reviews.length %}
+<section class="wrap reviews" aria-labelledby="rev-h">
+  <h2 class="section-title" id="rev-h">Відгуки</h2>
+  <div class="reviews__list">
+    {%- for r in site.reviews %}
+    <figure class="review">
+      <blockquote>{{ r.text }}</blockquote>
+      {%- if r.name or r.what %}
+      <figcaption>{{ r.name }}{% if r.name and r.what %} · {% endif %}{{ r.what }}</figcaption>
+      {%- endif %}
+    </figure>
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}

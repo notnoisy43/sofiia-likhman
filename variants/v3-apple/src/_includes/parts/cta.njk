@@ -1,0 +1,13 @@
+{#- Заклик записатися внизу сторінок. -#}
+{%- set s = site.settings -%}
+<aside class="band band--grey cta" aria-labelledby="cta-h">
+  <div class="band__in">
+    <h2 class="headline" id="cta-h">{{ ctaTitle or "Маєте ідею для зйомки?" }}</h2>
+    <p class="subhead">Розкажіть задум, і разом придумаємо, як його зняти.</p>
+    <p class="cta__actions">
+      <a class="button" href="/zyomky/">Записатися на зйомку</a>
+      {%- if s.telegram %}<a class="more" href="https://t.me/{{ s.telegram }}" rel="noopener">Telegram</a>{% endif %}
+      {%- if s.instagram %}<a class="more" href="https://instagram.com/{{ s.instagram }}" rel="noopener">Instagram</a>{% endif %}
+    </p>
+  </div>
+</aside>

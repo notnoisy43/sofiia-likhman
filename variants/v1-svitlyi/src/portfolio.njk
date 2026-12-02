@@ -1,0 +1,37 @@
+---
+layout: base.njk
+title: Портфоліо
+bodyClass: portfolio
+permalink: /portfolio/
+scripts: [filter]
+---
+<div class="wrap">
+  <header class="page-head">
+    <h1 class="page-title">Портфоліо</h1>
+    {%- if site.categories.length > 1 %}
+    <div class="filters" role="group" aria-label="Показати серії">
+      <button type="button" class="filter" data-filter="" aria-pressed="true">Усі</button>
+      {%- for c in site.categories %}
+      <button type="button" class="filter" data-filter="{{ c }}" aria-pressed="false">{{ c }}</button>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </header>
+
+  <ol class="index">
+    {%- for s in site.series %}
+    <li class="index__row index__row--{{ 'land' if (s.cover and s.cover.ratio > 1.15) else ('port' if (s.cover and s.cover.ratio < 0.87) else 'sq') }}" data-category="{{ s.category }}">
+      <a class="index__link" href="{{ s.url }}">
+        <span class="index__num">{{ s.numStr }}</span>
+        <span class="index__text">
+          <span class="index__title">{{ s.title }}</span>
+          <span class="index__meta">{{ s.metaLine }}{% if s.metaLine %} · {% endif %}{% if s.photos.length %}{{ s.photos.length }} фото{% endif %}{% if s.photos.length and s.videos.length %} · {% endif %}{% if s.videos.length %}{{ s.videos.length }} відео{% endif %}</span>
+        </span>
+        {%- if s.cover %}<span class="index__img">{{ s.cover | picture("(min-width: 760px) 50vw, 92vw", loop.first) | safe }}</span>{% endif %}
+      </a>
+    </li>
+    {%- endfor %}
+  </ol>
+</div>
+
+{% include "parts/cta.njk" %}

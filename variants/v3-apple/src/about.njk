@@ -1,0 +1,44 @@
+---
+layout: base.njk
+title: Про мене
+bodyClass: about
+permalink: /pro-mene/
+scripts: [lightbox]
+---
+{%- set a = site.about -%}
+<section class="band band--first">
+  <div class="band__in about{% if not a.photo %} about--text-only{% endif %}">
+    {%- if a.photo %}
+    <div class="about__photo">{{ a.photo | picture("(min-width: 900px) 440px, 80vw", true) | safe }}</div>
+    {%- endif %}
+    <div class="about__text">
+      <h1 class="headline headline--page">Про мене.</h1>
+      <div class="prose prose--large">{{ a.html | safe }}</div>
+      <p class="about__links">
+        <a class="button" href="/zyomky/">Записатися на зйомку</a>
+        {%- if site.settings.telegram %}<a class="more" href="https://t.me/{{ site.settings.telegram }}" rel="noopener">Telegram</a>{% endif %}
+        {%- if site.settings.instagram %}<a class="more" href="https://instagram.com/{{ site.settings.instagram }}" rel="noopener">Instagram</a>{% endif %}
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="band band--grey" aria-labelledby="resume-h">
+  <div class="band__in">
+    <h2 class="headline" id="resume-h">Резюме.</h2>
+    <p class="subhead">{{ site.resume.rolesTitle or "Освіта, досвід і навички" }}.</p>
+    {% include "parts/resume.njk" %}
+  </div>
+</section>
+
+{%- if a.backstageVideos.length or a.backstagePhotos.length %}
+<section class="band band--dark" aria-labelledby="bs-h">
+  <div class="band__in">
+    <h2 class="headline" id="bs-h">{{ a.backstageTitle }}.</h2>
+    <p class="subhead">Бекстейдж зі знімальних майданчиків.</p>
+  </div>
+  {%- set vids = a.backstageVideos %}
+  {% include "parts/videos.njk" %}
+  {{ a.backstagePhotos | gallery("series") | safe }}
+</section>
+{%- endif %}

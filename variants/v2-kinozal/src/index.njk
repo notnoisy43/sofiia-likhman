@@ -1,0 +1,54 @@
+---
+layout: base.njk
+bodyClass: home
+scripts: [hero]
+---
+{%- set s = site.settings -%}
+{%- set r = site.resume -%}
+{%- set wide = site.heroFrames -%}
+
+<section class="hero" aria-labelledby="hero-name">
+  {%- if wide.length %}
+  <div class="screen" data-screen>
+    {%- for h in wide %}
+    <div class="screen__frame{% if loop.first %} is-on{% endif %}">{{ h.photo | picture("100vw", loop.first) | safe }}</div>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+  <div class="hero__title">
+    <h1 class="hero__name" id="hero-name">{{ s.name }}</h1>
+    <div class="hero__sub">
+      {%- if r.roles.length %}
+      <p class="hero__roles">{% if r.rolesTitle %}{{ r.rolesTitle }}: {% endif %}{{ r.roles | join(", ") }}</p>
+      {%- endif %}
+      {%- if r.location %}<p class="hero__place">{{ r.location }}</p>{% endif %}
+    </div>
+    <p class="hero__actions">
+      <a class="button button--solid" href="/zyomky/">Записатися на зйомку</a>
+      {%- if s.telegram %}<a class="button" href="https://t.me/{{ s.telegram }}" rel="noopener">Написати в Telegram</a>{% endif %}
+    </p>
+  </div>
+</section>
+
+<section class="credits-block" aria-labelledby="cv-h">
+  <h2 class="credits-block__h" id="cv-h">Резюме</h2>
+  {% include "parts/resume.njk" %}
+</section>
+
+{%- if site.series.length %}
+<section class="reels" aria-labelledby="reels-h">
+  <h2 class="section-title wrap" id="reels-h">Портфоліо</h2>
+  {% include "parts/reels.njk" %}
+</section>
+{%- endif %}
+
+{% if site.home.length %}
+<section class="selected" aria-labelledby="sel-h">
+  <h2 class="section-title wrap" id="sel-h">Вибране</h2>
+  {{ site.home | gallery("home") | safe }}
+</section>
+{% endif %}
+
+{% include "parts/reviews.njk" %}
+
+{% include "parts/cta.njk" %}

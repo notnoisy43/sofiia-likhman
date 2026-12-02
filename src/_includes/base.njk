@@ -1,0 +1,75 @@
+{%- set s = site.settings -%}
+{%- set pageTitle = (title + " — " + s.name) if title else (s.name + (" — фото й відео, " + s.city if s.city else " — фото й відео")) -%}
+{%- set pageDescription = description or s.description -%}
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ pageTitle }}</title>
+{%- if pageDescription %}
+<meta name="description" content="{{ pageDescription }}">
+{%- endif %}
+{%- if noindex %}
+<meta name="robots" content="noindex">
+{%- endif %}
+{%- if site.url %}
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+{%- endif %}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:site_name" content="{{ s.name }}">
+<meta property="og:title" content="{{ pageTitle }}">
+{%- if pageDescription %}
+<meta property="og:description" content="{{ pageDescription }}">
+{%- endif %}
+{%- if site.ogImage %}
+<meta property="og:image" content="{{ site.ogImage }}">
+<meta name="twitter:card" content="summary_large_image">
+{%- endif %}
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;300;400&family=Golos+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v={{ site.build }}">
+</head>
+<body class="page-{{ bodyClass or 'default' }}">
+<a class="skip" href="#main">Перейти до змісту</a>
+
+<header class="site-head">
+  <a class="site-name" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>{{ s.name }}</a>
+  <nav class="site-nav" aria-label="Розділи сайту">
+    <a href="/portfolio/"{% if page.url | startsWith("/portfolio/") %} aria-current="page"{% endif %}>Портфоліо</a>
+    <a href="/pro-mene/"{% if page.url == "/pro-mene/" %} aria-current="page"{% endif %}>Про мене</a>
+    <a class="site-nav__book" href="/zyomky/"{% if page.url | startsWith("/zyomky/") %} aria-current="page"{% endif %}>Записатися</a>
+  </nav>
+</header>
+
+<main id="main">
+{{ content | safe }}
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot__in">
+    <span>© {{ site.year }} {{ s.name }}{% if s.city %}, {{ s.city }}{% endif %}</span>
+    {%- if s.telegram %}
+    <a href="https://t.me/{{ s.telegram }}" rel="noopener">Telegram</a>
+    {%- endif %}
+    {%- if s.instagram %}
+    <a href="https://instagram.com/{{ s.instagram }}" rel="noopener">Instagram</a>
+    {%- endif %}
+    <a href="/zyomky/">Записатися на зйомку</a>
+  </div>
+</footer>
+
+{%- if not (page.url | startsWith("/zyomky/")) %}
+<a class="float-book" href="/zyomky/">Записатися на зйомку</a>
+{%- endif %}
+
+{%- for js in scripts %}
+<script src="/assets/{{ js }}.js?v={{ site.build }}" defer></script>
+{%- endfor %}
+</body>
+</html>

@@ -1,0 +1,9 @@
+{#- Заклик замовити зйомку внизу сторінок портфоліо і головної. -#}
+<aside class="wrap cta" aria-label="Запис на зйомку">
+  <p class="cta__title">{{ ctaTitle or "Маєте ідею для зйомки?" }}</p>
+  <p class="cta__text">Напишіть, обговоримо концепт, дату й локацію.{% if site.settings.city %} {{ site.settings.city }}, виїзди.{% endif %}</p>
+  <div class="cta__actions">
+    <a class="button" href="/zyomky/">Записатися на зйомку</a>
+    {% include "parts/contacts.njk" %}
+  </div>
+</aside>

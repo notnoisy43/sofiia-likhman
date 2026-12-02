@@ -1,0 +1,51 @@
+---
+layout: base.njk
+bodyClass: home
+---
+{%- set s = site.settings -%}
+{%- set r = site.resume -%}
+<header class="wrap hero{% if site.about.photo %} hero--photo{% endif %}">
+  {%- if site.about.photo %}
+  <div class="hero__photo">{{ site.about.photo | picture("(min-width: 900px) 30vw, 70vw", true) | safe }}</div>
+  {%- endif %}
+  <div class="hero__main">
+    <h1 class="hero__name">{{ s.name }}</h1>
+    {%- if r.tagline %}<p class="hero__tag">{{ r.tagline }}</p>{% endif %}
+  </div>
+  <div class="hero__side">
+    {%- if r.roles.length %}
+    <p class="hero__roles">
+      {%- if r.rolesTitle %}<span class="hero__label">{{ r.rolesTitle }}</span>{% endif %}
+      {{ r.roles | join(" · ") }}
+    </p>
+    {%- endif %}
+    {%- if r.location %}<p class="hero__place">{{ r.location }}</p>{% endif %}
+    <p class="hero__actions">
+      <a class="button" href="/zyomky/">Записатися на зйомку</a>
+      <a class="hero__more" href="/portfolio/">Портфоліо →</a>
+    </p>
+  </div>
+</header>
+
+<section class="wrap home-resume" aria-label="Резюме">
+  {% include "parts/resume.njk" %}
+</section>
+
+{% if site.home.length %}
+<h2 class="visually-hidden">Роботи</h2>
+{{ site.home | gallery("home") | safe }}
+{% else %}
+<p class="wrap empty">Тут з'являться фотографії, щойно ви додасте перший розділ портфоліо.</p>
+{% endif %}
+
+{%- if site.series.length %}
+<nav class="wrap home-sections" aria-label="Розділи портфоліо">
+  {%- for x in site.series %}
+  <a href="{{ x.url }}"><span class="plate">{{ x.numStr }}</span> {{ x.title }}</a>
+  {%- endfor %}
+</nav>
+{%- endif %}
+
+{% include "parts/reviews.njk" %}
+
+{% include "parts/cta.njk" %}

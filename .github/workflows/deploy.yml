@@ -1,0 +1,60 @@
+# Збирає сайт і публікує його на GitHub Pages після кожної зміни
+# (зокрема після кожного збереження в Pages CMS). Займає 1–3 хвилини.
+name: Публікація сайту
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Якщо зміни йдуть одна за одною, публікується лише найновіша версія
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      # Уже стиснені фото зберігаються між збірками, тож нові збірки швидші
+      - uses: actions/cache@v4
+        with:
+          path: _site/img
+          key: img-${{ hashFiles('src/content/photos/**') }}
+          restore-keys: img-
+
+      - run: npm ci
+
+      - run: npm run build
+        env:
+          PATH_PREFIX: ${{ steps.pages.outputs.base_path }}/
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
