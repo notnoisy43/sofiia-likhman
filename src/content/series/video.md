@@ -5,7 +5,7 @@ place: ""
 category: ""
 order: 4
 draft: false
-cover: /photos/video-07.jpg
+cover: /photos/video-09.jpg
 photos:
   - /photos/video-01.jpg
   - /photos/video-02.jpg

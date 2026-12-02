@@ -5,7 +5,7 @@ place: ""
 category: ""
 order: 3
 draft: false
-cover: /photos/chb-01.jpg
+cover: /photos/chb-12.jpg
 photos:
   - /photos/chb-01.jpg
   - /photos/chb-02.jpg

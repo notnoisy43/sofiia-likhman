@@ -5,7 +5,7 @@ place: ""
 category: ""
 order: 2
 draft: false
-cover: /photos/didzhytal-03.jpg
+cover: /photos/didzhytal-02.jpg
 photos:
   - /photos/didzhytal-01.jpg
   - /photos/didzhytal-02.jpg
